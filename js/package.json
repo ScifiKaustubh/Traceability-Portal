@@ -1,0 +1,31 @@
+{
+    "name": "kalyani-iot-traceability_portal",
+    "version": "0.0.1",
+    "description": "",
+    "main": "src/index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "author": "<unknown>",
+    "license": "UNLICENSED",
+    "private": true,
+    "dependencies": {
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.1",
+        "@fortawesome/fontawesome-svg-core": "^7.2.0",
+        "@fortawesome/free-solid-svg-icons": "^7.2.0",
+        "@fortawesome/react-fontawesome": "^3.2.0",
+        "@mui/lab": "^7.0.1-beta.23",
+        "@mui/material": "^7.3.9",
+        "axios": "^1.13.6",
+        "chart.js": "^4.5.1",
+        "chartjs-plugin-annotation": "^3.1.0",
+        "file-saver": "^2.0.5",
+        "html2canvas": "^1.4.1",
+        "jspdf": "^4.1.0",
+        "plotly.js": "^3.4.0",
+        "react-chartjs-2": "^5.3.1",
+        "react-plotly.js": "^2.6.0",
+        "recharts": "^3.7.0"
+    }
+}

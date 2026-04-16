@@ -1,0 +1,88 @@
+/* Layout container */
+.layout-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background-color: #f4f4f4; 
+}
+
+/* Navigation bar stays on the left side */
+.layout-container > .navigation-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 100%;
+  background-color: #333;
+  color: #fff;
+  padding-top: 20px;
+}
+
+/* Content area with header and children */
+.layout-content {
+  display: flex;
+  flex-direction: column;
+  margin-left: 268px; 
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding-top: 60px;
+}
+
+/* Header styling */
+.header {
+  height: 60px;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Main content area - children below header and beside the navbar */
+.layout-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background-color: #ffffff; 
+  border-radius: 10px;
+  margin-top: 20px; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  overflow-y: auto;
+  width: auto;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* Scrollbar styling */
+.layout-main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.layout-main-content::-webkit-scrollbar-thumb {
+  background-color: #cc0000; /* Tesla Red for scrollbar */
+  border-radius: 4px;
+}
+
+.layout-main-content::-webkit-scrollbar-thumb:hover {
+  background-color: #e60000; /* Hover effect */
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 768px) {
+  .layout-container {
+    flex-direction: column; /* Stack navbar and content on top of each other */
+  }
+
+  .layout-content {
+    margin-left: 0; /* Remove margin for smaller screens */
+    padding-top: 0; /* Remove padding for header */
+  }
+
+  .layout-main-content {
+    margin-top: 0; /* Remove margin above content */
+  }
+}
