@@ -17,7 +17,6 @@ import "./Perodicinspectionpage.css";
 import { Chart, registerables } from "chart.js";
 
 Chart.register(...registerables);
-// Register the necessary chart.js components
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -28,145 +27,40 @@ ChartJS.register(
   Legend
 );
 
+axios.defaults.timeout = 120000;
 const dataKeys = [
-  "fHb L1",
-  "fHb R1",
-  "fHb L2",
-  "fHb R2",
-  "fHb L3",
-  "fHb R3",
-  "fHb L4",
-  "fHb R4",
-  "fHbm L",
-  "fHbm R",
-  "fHb L max",
-  "fHb R max",
-  "fHb L min",
-  "fHb R min",
-  "Fb L1",
-  "Fb R1",
-  "Fb L2",
-  "Fb R2",
-  "Fb L3",
-  "Fb R3",
-  "Fb L4",
-  "Fb R4",
-  "Fb m L",
-  "Fb m R",
-  "Fb L max",
-  "Fb R max",
-  "Fb L min",
-  "Fb R min",
-  "ffb L1",
-  "ffb R1",
-  "ffb L2",
-  "ffb R2",
-  "ffb L3",
-  "ffb R3",
-  "ffb L4",
-  "ffb R4",
-  "ffbm L",
-  "ffbm R",
-  "ffb L max",
-  "ffb R max",
-  "ffb L min",
-  "ffb R min",
-  "Cb L1",
-  "Cb R1",
-  "Cb L2",
-  "Cb R2",
-  "Cb L3",
-  "Cb R3",
-  "Cb L4",
-  "Cb R4",
-  "Cbm L",
-  "Cbm R",
-  "Cb L max",
-  "Cb R max",
-  "Cb L min",
-  "Cb R min",
-  "fHa L1",
-  "fHa R1",
-  "fHa L2",
-  "fHa R2",
-  "fHa L3",
-  "fHa R3",
-  "fHa L4",
-  "fHa R4",
-  "fHam L",
-  "fHam R",
-  "fHa L max",
-  "fHa R max",
-  "fHa L min",
-  "fHa R min",
-  "Fa L1",
-  "Fa R1",
-  "Fa L2",
-  "Fa R2",
-  "Fa L3",
-  "Fa R3",
-  "Fa L4",
-  "Fa R4",
-  "Fa m L",
-  "Fa m R",
-  "Fa L max",
-  "Fa R max",
-  "Fa L min",
-  "Fa R min",
-  "ffa L1",
-  "ffa R1",
-  "ffa L2",
-  "ffa R2",
-  "ffa L3",
-  "ffa R3",
-  "ffa L4",
-  "ffa R4",
-  "ffam L",
-  "ffam R",
-  "ffa L max",
-  "ffa R max",
-  "ffa L min",
-  "ffa R min",
-  "Ca L1",
-  "Ca R1",
-  "Ca L2",
-  "Ca R2",
-  "Ca L3",
-  "Ca R3",
-  "Ca L4",
-  "Ca R4",
-  "Cam L",
-  "Cam R",
-  "Ca L max",
-  "Ca R max",
-  "Ca L min",
-  "Ca R min",
-  "fKo L1",
-  "fKo R1",
-  "fKo L2",
-  "fKo R2",
-  "fKo L3",
-  "fKo R3",
-  "fKo L4",
-  "fKo R4",
-  "fKo m L",
-  "fKo m R",
-  "fKo L max",
-  "fKo R max",
-  "fKo L min",
-  "fKo R min",
-  "Fuß m",
-  "Fuß max",
-  "Fuß min",
-  "Kopf m",
-  "Kopf max",
-  "Kopf min",
-  "Fp L",
-  "Fp R",
-  "Fr",
-  "MdK",
-  "MdKmin",
-  "MdKmax",
+  "fHb L1", "fHb R1", "fHb L2", "fHb R2", "fHb L3", "fHb R3",
+  "fHb L4", "fHb R4", "fHb L5", "fHb R5", "fHb L6", "fHb R6",
+  "fHbm L", "fHbm R", "fHb L max", "fHb R max", "fHb L min", "fHb R min",
+  "Fb L1", "Fb R1", "Fb L2", "Fb R2", "Fb L3", "Fb R3",
+  "Fb L4", "Fb R4", "Fb L5", "Fb R5", "Fb L6", "Fb R6",
+  "Fb m L", "Fb m R", "Fb L max", "Fb R max", "Fb L min", "Fb R min",
+  "ffb L1", "ffb R1", "ffb L2", "ffb R2", "ffb L3", "ffb R3",
+  "ffb L4", "ffb R4", "ffb L5", "ffb R5", "ffb L6", "ffb R6",
+  "ffbm L", "ffbm R", "ffb L max", "ffb R max", "ffb L min", "ffb R min",
+  "Cb L1", "Cb R1", "Cb L2", "Cb R2", "Cb L3", "Cb R3",
+  "Cb L4", "Cb R4", "Cb L5", "Cb R5", "Cb L6", "Cb R6",
+  "Cbm L", "Cbm R", "Cb L max", "Cb R max", "Cb L min", "Cb R min",
+  "fHa L1", "fHa R1", "fHa L2", "fHa R2", "fHa L3", "fHa R3",
+  "fHa L4", "fHa R4", "fHa L5", "fHa R5", "fHa L6", "fHa R6",
+  "fHam L", "fHam R", "fHa L max", "fHa R max", "fHa L min", "fHa R min",
+  "Fa L1", "Fa R1", "Fa L2", "Fa R2", "Fa L3", "Fa R3",
+  "Fa L4", "Fa R4", "Fa L5", "Fa R5", "Fa L6", "Fa R6",
+  "Fa m L", "Fa m R", "Fa L max", "Fa R max", "Fa L min", "Fa R min",
+  "ffa L1", "ffa R1", "ffa L2", "ffa R2", "ffa L3", "ffa R3",
+  "ffa L4", "ffa R4", "ffa L5", "ffa R5", "ffa L6", "ffa R6",
+  "ffam L", "ffam R", "ffa L max", "ffa R max", "ffa L min", "ffa R min",
+  "Ca L1", "Ca R1", "Ca L2", "Ca R2", "Ca L3", "Ca R3",
+  "Ca L4", "Ca R4", "Ca L5", "Ca R5", "Ca L6", "Ca R6",
+  "Cam L", "Cam R", "Ca L max", "Ca R max", "Ca L min", "Ca R min",
+  "fKo L1", "fKo R1", "fKo L2", "fKo R2", "fKo L3", "fKo R3",
+  "fKo L4", "fKo R4", "fKo L5", "fKo R5", "fKo L6", "fKo R6",
+  "fKo m L", "fKo m R", "fKo L max", "fKo R max", "fKo L min", "fKo R min",
+  "Fuß m", "Fuß max", "Fuß min", "Kopf m", "Kopf max", "Kopf min",
+  "Root m", "Root max", "Root min", "Tip m", "Tip max", "Tip min",
+  "Fp L", "Fp R", "Fpz/8 L", "Fpz/8 R", "Fr", "Rs",
+  "MdK", "MdKmin", "MdKmax", "WK", "WKmin", "WKmax",
+  "sn", "smin", "smax", "Fre",
 ];
 
 const Perodicinspectionpage = () => {
@@ -180,74 +74,26 @@ const Perodicinspectionpage = () => {
   const [lineName, setLineName] = useState("");
   const [machines] = useState(["R1", "R4", "R5", "R6", "R8", "R9"]);
   const [isLoading, setIsLoading] = useState(false);
-  const [submit, setSubmit] = useState(false);
-  const [isFormValid, setIsFormValid] = useState(false);
-  const [searchOrderNo, setSearchOrderNo] = useState(""); // State for search input
-  const [filteredData, setFilteredData] = useState([]); // State for filtered data
-  const [searchMode, setSearchMode] = useState(false); // Track if we're in search mode
-  const [foundLineName, setFoundLineName] = useState(""); // Track which line name had the data
-  const [page, setPage] = useState(1);
-  const chartsPerPage = 10;
-  const startIndex = (page - 1) * chartsPerPage;
-  const endIndex = startIndex + chartsPerPage;
-  const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage] = useState(50); // 50 items per page
   const [shouldFetch, setShouldFetch] = useState(false);
+  const [searchOrderNo, setSearchOrderNo] = useState("");
+  const [filteredData, setFilteredData] = useState([]);
+  const [searchMode, setSearchMode] = useState(false);
+  const [foundLineName, setFoundLineName] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(50);
+  const [selectedParam, setSelectedParam] = useState(null);
+  const [showOnlyWithinTolerance] = useState(true);
+  const chartCanvasRef = useRef(null);
+  const startDateRef = useRef(null);
+  const endDateRef = useRef(null);
 
-  const [displayedData, setDisplayedData] = useState([]);
-  const [showAllCharts, setShowAllCharts] = useState(false);
-
-  const chartDataConfigs = dataKeys.map((key) => ({
-    id: `chart-${key}`,
-    title: `${key} Chart`,
-    dataKey: key,
-  }));
-
-  const visibleCharts = Array.isArray(chartDataConfigs)
-    ? chartDataConfigs.slice(startIndex, endIndex)
-    : [];
-
-  const getCurrentPageData = () => {
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
-    return filteredData.slice(startIndex, endIndex);
-  };
+  // Modal state
+  const [modalData, setModalData] = useState(null);
+  // Ref to store mapping from chart index -> original data index (for within‑tolerance points)
+  const chartIndexMappingRef = useRef([]);
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
 
-  const ChartWrapper = ({ config }) => {
-    const ref = useRef();
-    const [isVisible, setIsVisible] = useState(false);
-    const [chartData, setChartData] = useState(null);
-
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting && !chartData) {
-            setChartData(generateChartData(config.dataKey));
-            setIsVisible(true);
-          }
-        },
-        { threshold: 0.1, rootMargin: "100px" }
-      );
-      if (ref.current) observer.observe(ref.current);
-      return () => observer.disconnect();
-    }, [config.dataKey]);
-
-    return (
-      <div ref={ref} style={{ minHeight: "300px", marginBottom: "20px" }}>
-        {isVisible && chartData && (
-          <Line
-            data={chartData}
-            options={chartOptions(config.title)}
-            plugins={[backgroundPlugin]}
-          />
-        )}
-      </div>
-    );
-  };
-
-  // Mapping line names to their corresponding API endpoints
   const apiMapping = {
     "Intermediate Rev. _D_": "gmm_intermediate_rev_d",
     "Intermediate Rev. _F_": "gmm_intermediate_rev_f",
@@ -262,10 +108,12 @@ const Perodicinspectionpage = () => {
     "Output Pinion Rev._D_": "gmm_output_rev_d",
     "Output Pinion Rev._C_": "gmm_output_rev_c",
     "Output Pinion Rev._A_": "gmm_output_rev_a",
-    "W68 Output Pinion Rev._A": "gmm_w68_output_rev_a",
+    "W68 Output Pinion 33T": "gmm_w68_output_pinion",
+    "W68 Gear Assembly 98T": "gmm_w68_gear_assembly",
+    "W68 Input Pinion 31T": "gmm_w68_input_pinion_31",
+    "W68 Input Pinion 21T": "gmm_w68_input_pinion_21",
   };
 
-  // Helper function to format date in YYYY-MM-DD format
   const formatDate = (date) => {
     const d = new Date(date);
     const year = d.getFullYear();
@@ -274,75 +122,71 @@ const Perodicinspectionpage = () => {
     return `${year}-${month}-${day}`;
   };
 
-  // Function to search for order number across all APIs
+  useEffect(() => {
+    setSearchOrderNo("");
+    setSearchMode(false);
+  }, [lineName, startDate, endDate, machine]);
+
   const searchOrderNumber = async (orderNo) => {
     if (!orderNo.trim()) {
       setSearchMode(false);
-      setFilteredData([]); // Clear filtered data if search input is empty
+      setFilteredData([]);
       return;
     }
-
     setLoading(true);
     setError(null);
     setSearchMode(true);
 
     try {
-      // Check all APIs one by one
-      const apiKeys = Object.keys(apiMapping);
+      const candidateKeys = Object.keys(apiMapping);
+      const apisToCheck =
+        lineName && apiMapping[lineName] ? [lineName] : candidateKeys;
+
       let foundData = null;
       let foundApi = null;
 
-      for (const key of apiKeys) {
+      for (const key of apisToCheck) {
         const apiEndpoint = apiMapping[key];
         try {
           const response = await axios.get(
             `https://ktflkhedcesrv.kalyanicorp.com/internal/${apiEndpoint}`,
-            {
-              params: {
-                order_no: orderNo,
-              },
-            }
+            { params: { order_no: orderNo } }
           );
-
           let fetchedData;
           if (typeof response.data === "string") {
-            try {
-              const cleanedData = response.data.replace(/\bNaN\b/g, "null");
-              fetchedData = JSON.parse(cleanedData);
-            } catch (parseError) {
-              console.error("Error parsing response data:", parseError);
-              continue; // Skip to next API if parsing fails
-            }
+            const cleanedData = response.data.replace(/\bNaN\b/g, "null");
+            fetchedData = JSON.parse(cleanedData);
           } else {
             fetchedData = response.data;
           }
-
           if (Array.isArray(fetchedData) && fetchedData.length > 0) {
             foundData = fetchedData;
             foundApi = key;
-            break; // Stop searching if data is found
+            break;
           }
         } catch (apiError) {
           console.error(`Error checking API ${apiEndpoint}:`, apiError);
-          // Continue to next API if this one fails
         }
       }
 
       if (foundData) {
-        setData(foundData);
-        setFilteredData(foundData); // Update filteredData directly
+        const filteredByOrder = foundData.filter(
+          (row) =>
+            row["Order No."] &&
+            row["Order No."].trim().toLowerCase() === orderNo.trim().toLowerCase()
+        );
+        setData(filteredByOrder);
+        setFilteredData(filteredByOrder);
         setFoundLineName(foundApi);
-        setLineName(foundApi); // Set the line name that had the data
+        setLineName(foundApi);
       } else {
         setData([]);
-        setFilteredData([]); // Clear filteredData if no data is found
+        setFilteredData([]);
         setError(`No data found for order number: ${orderNo}`);
       }
     } catch (error) {
       setError(
-        `Error searching for order number: ${
-          error.response ? error.response.data : error.message
-        }`
+        `Error searching: ${error.response ? error.response.data : error.message}`
       );
     } finally {
       setLoading(false);
@@ -351,175 +195,172 @@ const Perodicinspectionpage = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      if (!shouldFetch) return; // 👈 sirf button click hone ke baad chalega
+      if (!shouldFetch) return;
 
-      if (!searchMode && (!lineName || !startDate || !endDate || !machine)) {
-        alert("Please fill in all the fields before submitting!");
-        setShouldFetch(false); // reset
+      const isW68Line = lineName.startsWith("W68");
+
+      if (!lineName) {
+        alert("Please select a Line!");
+        setShouldFetch(false);
         return;
       }
 
-      if (searchMode) {
-        // Skip fetchData if in search mode (handled by searchOrderNumber)
-        setShouldFetch(false); // reset
+      if (!isW68Line && !machine) {
+        alert("Please select a Machine!");
+        setShouldFetch(false);
         return;
       }
 
       setLoading(true);
       setError(null);
-
       const apiEndpoint = apiMapping[lineName];
+
       if (!apiEndpoint) {
         setError(`No API mapping found for lineName: ${lineName}`);
         setLoading(false);
-        setShouldFetch(false); // reset
+        setShouldFetch(false);
         return;
       }
 
       try {
+        const today = new Date();
+        const defaultStart = new Date(today);
+        defaultStart.setDate(today.getDate() - 30);
+
+        const params = {
+          start_date: startDate ? formatDate(startDate) : formatDate(defaultStart),
+          end_date: endDate ? formatDate(endDate) : formatDate(today),
+        };
+
+        if (!isW68Line) {
+          params.machine = machine;
+        }
+
         const response = await axios.get(
           `https://ktflkhedcesrv.kalyanicorp.com/internal/${apiEndpoint}`,
-          {
-            params: {
-              start_date: formatDate(startDate),
-              end_date: formatDate(endDate),
-              machine: machine,
-            },
-          }
+          { params }
         );
-
-        console.log("response", response);
 
         let fetchedData;
         if (typeof response.data === "string") {
-          try {
-            const cleanedData = response.data.replace(/\bNaN\b/g, "null");
-            fetchedData = JSON.parse(cleanedData);
-            console.log("Parsed and cleaned data:", fetchedData);
-          } catch (parseError) {
-            console.error("Error parsing response data:", parseError);
-            setData([]);
-            return;
-          }
+          const cleanedData = response.data.replace(/\bNaN\b/g, "null");
+          fetchedData = JSON.parse(cleanedData);
         } else {
-          fetchedData = await response.data;
+          fetchedData = response.data;
         }
 
         if (Array.isArray(fetchedData) && fetchedData.length > 0) {
-          console.log("Fetched Data before setting state:", fetchedData);
           setData(fetchedData);
         } else {
-          console.error(
-            "Fetched data is not an array or is empty",
-            fetchedData
-          );
           setData([]);
         }
       } catch (error) {
         setError(
-          `Error fetching data: ${
-            error.response ? error.response.data : error.message
-          }`
+          `Error fetching data: ${error.response ? error.response.data : error.message}`
         );
       } finally {
         setLoading(false);
-        setShouldFetch(false); // reset
+        setShouldFetch(false);
       }
     };
-
     fetchData();
-  }, [shouldFetch, searchMode]); // 👈 ab sirf button press pe chalega
+  }, [shouldFetch]);
 
   useEffect(() => {
     if (!searchMode) {
       if (searchOrderNo.trim() === "") {
         setFilteredData(data);
-        setCurrentPage(1); // Reset to first page
+        setCurrentPage(1);
       } else {
         const filtered = data.filter(
           (item) =>
             item["Order No."] &&
-            item["Order No."]
-              .toString()
-              .toLowerCase()
-              .includes(searchOrderNo.toLowerCase())
+            item["Order No."].toString().toLowerCase().includes(searchOrderNo.toLowerCase())
         );
         setFilteredData(filtered);
-        setCurrentPage(1); // Reset to first page
+        setCurrentPage(1);
       }
     }
+    if (data.length > 0 && !selectedParam) {
+      const firstAvailable = dataKeys.find(
+        (k) => data[0][k] !== undefined && data[0][k] !== null && data[0][k] !== ""
+      );
+      setSelectedParam(firstAvailable || dataKeys[0]);
+    }
+    if (data.length === 0) setSelectedParam(null);
   }, [searchOrderNo, data, searchMode]);
 
-  // 8. MEMORY CLEANUP KE LIYE YE useEffect ADD KARO:
   useEffect(() => {
-    return () => {
-      // Cleanup when component unmounts
-      setData([]);
+    if (!Array.isArray(data) || data.length === 0) {
       setFilteredData([]);
-      setDisplayedData([]);
-    };
-  }, []);
+      return;
+    }
+    if (!showOnlyWithinTolerance) {
+      if (!searchMode && searchOrderNo.trim() === "") {
+        setFilteredData(data);
+      }
+      return;
+    }
+    const firstRow = data[0];
+    const filtered = data.filter((row) =>
+      dataKeys.every((key) => {
+        const val = parseFloat(row[key]);
+        const utl = parseFloat(firstRow[`${key}_utl`]);
+        const ltl = parseFloat(firstRow[`${key}_ltl`]);
+        if (isNaN(val) || isNaN(utl) || isNaN(ltl)) return true;
+        return val >= ltl && val <= utl;
+      })
+    );
+    setFilteredData(filtered);
+    setCurrentPage(1);
+  }, [data, showOnlyWithinTolerance]);
+
+  useEffect(() => {
+    if (lineName.startsWith("W68")) {
+      setMachine("");
+    }
+  }, [lineName]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (searchOrderNo.trim()) {
-      searchOrderNumber(searchOrderNo); // order number search
+      searchOrderNumber(searchOrderNo);
       return;
     }
 
-    if (!lineName || !startDate || !endDate || !machine) {
-      alert("Please fill in all the fields before submitting!");
-      return;
-    }
-
-    setShouldFetch(true); // 👈 API fetch trigger karo
+    setShouldFetch(true);
   };
-
-  if (loading) {
-    return <div className="spinner"></div>;
-  }
-
-  if (error) {
-    return <div className="error">{error}</div>;
-  }
 
   const getMonthColor = (date) => {
-    const month = new Date(date).getMonth(); // Get the month index (0 to 11)
+    const month = new Date(date).getMonth();
     const monthColors = [
-      "rgba(255, 99, 132, 0.2)", // January
-      "rgba(54, 162, 235, 0.2)", // February
-      "rgba(255, 206, 86, 0.2)", // March
-      "rgba(75, 192, 192, 0.2)", // April
-      "rgba(153, 102, 255, 0.2)", // May
-      "rgba(255, 159, 64, 0.2)", // June
-      "rgba(100, 255, 100, 0.2)", // July
-      "rgba(255, 99, 255, 0.2)", // August
-      "rgba(99,115,255,0.2)", // September
-      "rgba(255, 255, 100, 0.2)", // October
-      "rgba(255, 100, 255, 0.2)", // November
-      "rgba(255,193,100,0.2)", // December
+      "rgba(255, 99, 132, 0.15)",
+      "rgba(54, 162, 235, 0.15)",
+      "rgba(255, 206, 86, 0.15)",
+      "rgba(75, 192, 192, 0.15)",
+      "rgba(153, 102, 255, 0.15)",
+      "rgba(255, 159, 64, 0.15)",
+      "rgba(100, 255, 100, 0.15)",
+      "rgba(255, 99, 255, 0.15)",
+      "rgba(99,115,255,0.15)",
+      "rgba(255, 255, 100, 0.15)",
+      "rgba(255, 100, 255, 0.15)",
+      "rgba(255,193,100,0.15)",
     ];
-    return monthColors[month] || "rgba(0, 0, 0, 0.2)"; // Default to transparent if month not found
+    return monthColors[month] || "rgba(0, 0, 0, 0.1)";
   };
 
-  // Plugin to set background color based on month
   const backgroundPlugin = {
     id: "backgroundPlugin",
     beforeDraw: (chart) => {
-      const {
-        ctx,
-        chartArea: { left, top, right, bottom },
-      } = chart;
+      const { ctx, chartArea: { left, top, right, bottom } } = chart;
       const { labels } = chart.config.data;
       const monthWidth = (right - left) / labels.length;
-
-      // Clear existing background
       ctx.save();
       ctx.clearRect(left, top, right - left, bottom - top);
-
-      // Draw background color for each month
       labels.forEach((date, index) => {
-        const monthColor = getMonthColor(date); // Get the color for the current month
+        const monthColor = getMonthColor(date);
         ctx.fillStyle = monthColor;
         ctx.fillRect(left + index * monthWidth, top, monthWidth, bottom - top);
       });
@@ -527,28 +368,147 @@ const Perodicinspectionpage = () => {
     },
   };
 
+  // Compute stats using only within‑tolerance values for a given parameter
+  const computeParamStats = (key) => {
+    if (!Array.isArray(data) || data.length === 0) return null;
+    const firstRow = data[0];
+    const utl = parseFloat(firstRow[`${key}_utl`]);
+    const ltl = parseFloat(firstRow[`${key}_ltl`]);
+    const rawValues = data.map((item) => parseFloat(item[key]));
+
+    // Only numeric values
+    const processValues = rawValues.filter((v) => !isNaN(v));
+
+    // Only values inside tolerance
+    const validValues = processValues.filter((v) => {
+      if (isNaN(utl) || isNaN(ltl)) return true;
+      return v >= ltl && v <= utl;
+    });
+
+    if (validValues.length === 0) return null;
+
+    const n = validValues.length;
+    const mean = validValues.reduce((a, b) => a + b, 0) / n;
+    const variance = validValues.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / (n - 1);
+    const sigma = Math.sqrt(variance);
+    const max = Math.max(...validValues);
+    const min = Math.min(...validValues);
+
+    let cp, cpk, pist;
+
+    if (!isNaN(utl) && !isNaN(ltl) && sigma > 0) {
+
+      cp = (utl - ltl) / (6 * sigma);
+
+      const cpu = (utl - mean) / (3 * sigma);
+      const cpl = (mean - ltl) / (3 * sigma);
+
+      cpk = Math.min(cpu, cpl);
+
+      pist = validValues.length > 0 ? 100 : NaN;
+
+    } else {
+      cp = cpk = pist = NaN;
+    }
+
+    return { cp, cpk, sigma, pist, max, min, utl, ltl, mean };
+  };
+
+  // State for computed stats of selected parameter
+  const [paramStats, setParamStats] = useState(null);
+
+  useEffect(() => {
+    if (selectedParam && Array.isArray(data) && data.length > 0) {
+      const stats = computeParamStats(selectedParam);
+      setParamStats(stats);
+    } else {
+      setParamStats(null);
+    }
+  }, [selectedParam, data]);
+
+  const generateChartData = (key, stats = null) => {
+    if (!Array.isArray(data) || data.length === 0) return null;
+
+    const utl = parseFloat(data[0]?.[`${key}_utl`]);
+    const ltl = parseFloat(data[0]?.[`${key}_ltl`]);
+
+    const rawValues = data.map((item) => parseFloat(item[key]));
+    const rawLabels = data.map((item) => item.Date ?? "Unknown Date");
+
+    const keepIndices = (isNaN(utl) || isNaN(ltl))
+      ? rawValues.map((_, idx) => idx)
+      : rawValues
+          .map((val, idx) => (val >= ltl && val <= utl) ? idx : -1)
+          .filter((idx) => idx !== -1);
+
+    // Store mapping for modal click handler
+    chartIndexMappingRef.current = keepIndices;
+
+    if (keepIndices.length === 0) {
+      return { labels: [], datasets: [] };
+    }
+
+    const mappedData = keepIndices.map((i) => rawValues[i]);
+    const labels = keepIndices.map((i) => rawLabels[i]);
+
+    const getIndicatorStyle = (value) => {
+      if (value < 1) return { backgroundColor: "rgba(239, 68, 68, 0.15)", borderColor: "#ef4444", borderWidth: 0.2 };
+      if (value >= 1 && value <= 1.33) return { backgroundColor: "rgba(245, 158, 11, 0.15)", borderColor: "#f59e0b", borderWidth: 0.2 };
+      return { backgroundColor: "rgba(16, 185, 129, 0.15)", borderColor: "#10b981", borderWidth: 0.2 };
+    };
+
+    // Use computed stats if provided, else fallback to API values
+    const CpValue = stats ? stats.cp : parseFloat(data[0]?.[`${key}_cp`]);
+    const CpKValue = stats ? stats.cpk : parseFloat(data[0]?.[`${key}_CpK`]);
+    const PISTValue = stats ? stats.pist : parseFloat(data[0]?.[`${key}_PIST`]);
+    const StdCpk = stats ? stats.sigma : parseFloat(data[0]?.[`${key}_std_CpK`]);
+
+    const CpStyle = getIndicatorStyle(CpValue);
+    const CpKStyle = getIndicatorStyle(CpKValue);
+
+    return {
+      labels,
+      datasets: [
+        {
+          label: `${key} Data`,
+          data: mappedData,
+          fill: true,
+          borderColor: "#8b5cf6",
+          backgroundColor: "transparent",
+          tension: 0.1,
+          pointStyle: "circle",
+          pointBackgroundColor: "#3b82f6",
+          pointRadius: 5,
+        },
+        { label: `Cp: ${isNaN(CpValue) ? "N/A" : CpValue.toFixed(2)}`, borderColor: CpStyle.borderColor, backgroundColor: CpStyle.backgroundColor, borderWidth: CpStyle.borderWidth, pointStyle: "rect", pointRadius: 0 },
+        { label: `CpK: ${isNaN(CpKValue) ? "N/A" : CpKValue.toFixed(2)}`, borderColor: CpKStyle.borderColor, backgroundColor: CpKStyle.backgroundColor, borderWidth: CpKStyle.borderWidth, pointStyle: "rect", pointRadius: 0 },
+        { label: `σ: ${isNaN(StdCpk) ? "N/A" : StdCpk.toFixed(2)}`, borderColor: "#64748b", pointStyle: false },
+        { label: `PIST(%): ${isNaN(PISTValue) ? "N/A" : PISTValue.toFixed(1)}`, borderColor: "#64748b", pointStyle: false },
+        ...(isNaN(utl) ? [] : [{ label: `UTL: ${utl}`, data: new Array(keepIndices.length).fill(utl), borderColor: "#ef4444", borderDash: [5, 5], pointStyle: false }]),
+        ...(isNaN(ltl) ? [] : [{ label: `LTL: ${ltl}`, data: new Array(keepIndices.length).fill(ltl), borderColor: "#ef4444", borderDash: [5, 5], pointStyle: false }]),
+      ],
+    };
+  };
+
   const chartOptions = (dynamicTitle = "") => ({
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       title: {
-        display: !!dynamicTitle,
+        display: false, //!!dynamicTitle
         text: dynamicTitle,
-        font: {
-          size: 16,
-        },
-        color: "#333",
+        font: { size: 1.8 },
+        color: "#0f172a",
       },
       legend: {
-        labels: {
-          usePointStyle: true,
-          boxWidth: 6,
-        },
+        display: false,
       },
       tooltip: {
         callbacks: {
           label: (context) => {
             const index = context.dataIndex;
-            const orderNo = data?.[index]?.["Order No."] || "N/A";
+            const originalIndex = chartIndexMappingRef.current[index];
+            const orderNo = originalIndex !== undefined && data[originalIndex] ? data[originalIndex]["Order No."] || "N/A" : "N/A";
             const value = context?.raw;
             return `Order No: ${orderNo}, Value: ${value}`;
           },
@@ -557,580 +517,409 @@ const Perodicinspectionpage = () => {
     },
     scales: {
       x: {
-        title: {
-          display: true,
-          text: "Date",
-          font: { size: 14 },
-          color: "#666",
-        },
-        grid: {
-          display: true,
-          color: "rgba(200, 200, 200, 0.3)",
-        },
+        title: { display: true, text: "Date", font: { size: 1.4 }, color: "#475569" },
+        grid: { display: true, color: "rgba(200, 200, 200, 0.3)" },
       },
       y: {
-        title: {
-          display: true,
-          text: "Values in microns",
-          font: { size: 14 },
-          color: "#666",
-        },
+        title: { display: true, text: "Values (µm)", font: { size: 1.4 }, color: "#475569" },
         beginAtZero: false,
-        grid: {
-          display: true,
-          color: "rgba(200, 200, 200, 0.3)",
-        },
+        grid: { display: true, color: "rgba(200, 200, 200, 0.3)" },
       },
     },
   });
 
-  //Chart Data Display
-
-  const generateChartData = (key) => {
-    if (!Array.isArray(data) || data.length === 0) {
-      console.error("No valid data available for chart generation.");
-      return null;
-    }
-
-    // Helper function to get the indicator style based on value
-    const getIndicatorStyle = (value) => {
-      if (value < 1) {
-        return {
-          backgroundColor: "rgba(255, 0, 0, 0.5)", // Light red fill
-          borderColor: "rgba(255, 0, 0, 1)", // Red border
-          borderWidth: 2,
-        };
+  // Dedicated options for parameter chart with onClick handler
+  const paramChartOptions = (dynamicTitle = "") => ({
+    ...chartOptions(dynamicTitle),
+    onClick: (event, elements, chart) => {
+      if (elements.length > 0) {
+        const idx = elements[0].index;
+        const originalIndex = chartIndexMappingRef.current[idx];
+        if (originalIndex !== undefined && data[originalIndex]) {
+          const row = data[originalIndex];
+          const utl = parseFloat(data[0]?.[`${selectedParam}_utl`]);
+          const ltl = parseFloat(data[0]?.[`${selectedParam}_ltl`]);
+          const val = parseFloat(row[selectedParam]);
+          const nominal = !isNaN(utl) && !isNaN(ltl) ? (utl + ltl) / 2 : NaN;
+          const deviation = !isNaN(val) && !isNaN(nominal) ? (val - nominal).toFixed(4) : "N/A";
+          setModalData({
+            pointNumber: idx + 1,
+            orderNo: row["Order No."] || "N/A",
+            date: row.Date || "N/A",
+            value: !isNaN(val) ? val.toFixed(4) : "N/A",
+            utl: !isNaN(utl) ? utl.toFixed(4) : "N/A",
+            ltl: !isNaN(ltl) ? ltl.toFixed(4) : "N/A",
+            deviation,
+          });
+        }
       }
-      if (value >= 1 && value <= 1.33) {
-        return {
-          backgroundColor: "rgba(255, 255, 0, 0.5)", // Light yellow fill
-          borderColor: "rgba(255, 255, 0, 1)", // Yellow border
-          borderWidth: 2,
-        };
-      }
-      return {
-        backgroundColor: "rgba(0, 255, 0, 0.5)", // Light green fill
-        borderColor: "rgba(0, 255, 0, 1)", // Green border
-        borderWidth: 2,
-      };
-    };
+    },
+  });
 
-    // Parse relevant values from the first item in the data
-    const CpValue = parseFloat(data[0]?.[`${key}_cp`]);
-    const CpKValue = parseFloat(data[0]?.[`${key}_CpK`]);
-    const PISTValue = parseFloat(data[0]?.[`${key}_PIST`]);
-    const StdCpk = parseFloat(data[0]?.[`${key}_std_CpK`]);
-    const Maxvalue = parseFloat(data[0]?.[`${key}_max`]);
-    const Minvalue = parseFloat(data[0]?.[`${key}_min`]);
-    const Utl = parseFloat(data[0]?.[`${key}_utl`]);
-    const Ltl = parseFloat(data[0]?.[`${key}_ltl`]);
-
-    // Get styles for Cp and CpK
-    const CpStyle = getIndicatorStyle(CpValue);
-    const CpKStyle = getIndicatorStyle(CpKValue);
-
-    // Map the data based on the key
-    const mappedData = data.map((item) => item[key]);
-    const labels = data.map((item) => item.Date ?? "Unknown Date");
-
-    // Set point background color based on UTL and LTL limits
-    const pointBackgroundColors = mappedData.map((value) =>
-      value > Utl || value < Ltl ? "red" : "blue"
+  const renderParamTabs = () => {
+    if (!Array.isArray(data) || data.length === 0) return null;
+    const availableParams = dataKeys.filter(
+      (k) => data[0][k] !== undefined && data[0][k] !== null && data[0][k] !== ""
     );
+    return (
+      <div className="param-tabs-wrapper">
+        <div className="param-tabs">
+          {availableParams.map((key) => {
+            const stats = key === selectedParam ? paramStats : null;
+            const cpk = stats ? stats.cpk : parseFloat(data[0]?.[`${key}_CpK`]);
+            let dot = "#10b981";
+            if (!isNaN(cpk)) {
+              if (cpk < 1) dot = "#ef4444";
+              else if (cpk < 1.33) dot = "#f59e0b";
+            }
+            return (
+              <button
+                key={key}
+                className={`param-tab ${selectedParam === key ? "active" : ""}`}
+                onClick={() => setSelectedParam(key)}
+              >
+                <span className="param-tab-dot" style={{ background: dot }}></span>
+                {key}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
 
-    // Return the chart data structure
-    return {
-      labels: labels,
-      datasets: [
-        {
-          label: `${key} Data`,
-          data: mappedData,
-          fill: true,
-          borderColor: "rgba(153, 102, 255, 1)",
-          backgroundColor: "rgba(0, 0, 0, 0)",
-          tension: 0.1,
-          pointStyle: "circle",
-          spanGaps: true,
-          pointBackgroundColor: pointBackgroundColors,
-        },
-        {
-          label: `Cp: ${CpValue}`,
-          borderColor: CpStyle.borderColor,
-          backgroundColor: CpStyle.backgroundColor,
-          borderWidth: CpStyle.borderWidth,
-          pointStyle: "rect",
-        },
-        {
-          label: `CpK: ${CpKValue}`,
-          borderColor: CpKStyle.borderColor,
-          backgroundColor: CpKStyle.backgroundColor,
-          borderWidth: CpKStyle.borderWidth,
-          pointStyle: "rect",
-        },
-        {
-          label: `σ: ${StdCpk}`,
-          borderColor: "rgba(0,0,0,1)",
-          pointStyle: false,
-        },
-        {
-          label: `PIST(%): ${PISTValue}`,
-          borderColor: "rgba(0,0,0,1)",
-          pointStyle: false,
-        },
-        {
-          label: `UTL: ${Utl}`,
-          data: new Array(data.length).fill(Utl),
-          borderColor: "rgba(255, 0, 0, 1)",
-          borderDash: [5, 5],
-          pointStyle: "triangle",
-        },
-        {
-          label: `LTL: ${Ltl}`,
-          data: new Array(data.length).fill(Ltl),
-          borderColor: "rgba(255, 0, 0, 1)",
-          borderDash: [5, 5],
-          pointStyle: "rect",
-        },
-        {
-          label: `Max Value: ${Maxvalue}`,
-          borderColor: "rgba(0,0,0,1)",
-          pointStyle: "triangle",
-          pointRadius: 10,
-          // pointBackgroundColor: "rgba(0,0,0,1)",
-          rotation: 0,
-        },
-        {
-          label: `Min Value: ${Minvalue}`,
-          borderColor: "rgba(0,0,0,1)",
-          pointStyle: "triangle",
-          pointRadius: 10,
-          // pointBackgroundColor: "rgba(0,0,0,1)",
-          rotation: 180,
-        },
-      ],
-    };
+  const renderParamChart = () => {
+    if (!selectedParam || !Array.isArray(data) || data.length === 0) return null;
+    const chartData = generateChartData(selectedParam, paramStats);
+    if (!chartData) return null;
+    const stats = paramStats; // use computed stats
+    const utl   = stats?.utl;
+    const ltl   = stats?.ltl;
+    const max   = stats?.max;
+    const min   = stats?.min;
+    const getCpkColor = (v) => isNaN(v) ? "#64748b" : v < 1 ? "#ef4444" : v < 1.33 ? "#f59e0b" : "#10b981";
+    return (
+      <div className="param-chart-section">
+        <div className="param-chart-header">
+          <span className="param-chart-title">{selectedParam} Chart</span>
+          <div className="param-chart-stats">
+            <span className="stat-pill">Cp: <b style={{ color: getCpkColor(stats?.cp) }}>{stats && !isNaN(stats.cp) ? stats.cp.toFixed(3) : "—"}</b></span>
+            <span className="stat-pill">CpK: <b style={{ color: getCpkColor(stats?.cpk) }}>{stats && !isNaN(stats.cpk) ? stats.cpk.toFixed(3) : "—"}</b></span>
+            <span className="stat-pill">σ: <b>{stats && !isNaN(stats.sigma) ? stats.sigma.toFixed(3) : "—"}</b></span>
+            <span className="stat-pill">PIST: <b>{stats && !isNaN(stats.pist) ? stats.pist.toFixed(1) : "—"}%</b></span>
+            <span className="stat-pill">UTL: <b style={{ color: "#ef4444" }}>{utl != null && !isNaN(utl) ? utl : "—"}</b></span>
+            <span className="stat-pill">LTL: <b style={{ color: "#ef4444" }}>{ltl != null && !isNaN(ltl) ? ltl : "—"}</b></span>
+            <span className="stat-pill">▲ Max: <b>{max != null && !isNaN(max) ? max : "—"}</b></span>
+            <span className="stat-pill">▽ Min: <b>{min != null && !isNaN(min) ? min : "—"}</b></span>
+          </div>
+        </div>
+        <div className="param-chart-canvas">
+          <Line
+              ref={(chartInstance) => {
+                chartCanvasRef.current = chartInstance?.canvas ?? chartInstance;
+              }}
+              data={chartData}
+              options={paramChartOptions(`${selectedParam} Chart`)}
+              plugins={[backgroundPlugin]}
+          />
+        </div>
+      </div>
+    );
   };
 
   const downloadPDF = async () => {
-    setIsLoading(true); // Set loading state to true
+    if (!chartCanvasRef.current) {
+      alert("No chart available to download. Please load data first.");
+      return;
+    }
+    setIsLoading(true);
     try {
-      const pdf = new jsPDF("p", "mm", "a4", true); // Create a new PDF document
-      const container = containerRef.current; // Get the reference to the container
-      const charts = container.querySelectorAll("div"); // Select all chart divs
-      let yPosition = 10; // Initial vertical position in the PDF
+      const pdf = new jsPDF("p", "mm", "a4");
+      const pageWidth = 210;
+      const pageHeight = 297;
+      const margin = 10;
+      const imgWidth = pageWidth - 2 * margin;
 
-      for (let chartWrapper of charts) {
-        const chartTitle = chartWrapper.querySelector("h3")?.innerText; // Get chart title
-        const chartCanvas = chartWrapper.querySelector("canvas"); // Get chart canvas
+      pdf.setFontSize(18);
+      pdf.text("GMM Inspection Report", margin, margin + 8);
+      pdf.setFontSize(12);
 
-        if (!chartCanvas) continue; // Skip if no canvas is found (e.g., non-chart divs)
-
-        // Add the chart title
-        if (chartTitle) {
-          pdf.setFontSize(12); // Set font size for title
-          pdf.text(chartTitle, 10, yPosition);
-          yPosition += 10; // Add space below the title
-        }
-
-        // Convert canvas to an image using html2canvas
-        const canvas = await html2canvas(chartCanvas, { scale: 1 });
-        const imgData = canvas.toDataURL("image/png");
-
-        // Calculate image dimensions for the PDF
-        const imgWidth = 190; // Fit within A4 width (210mm with 10mm margins)
-        const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-        // Check if the image fits on the current page, else add a new page
-        if (yPosition + imgHeight > 297) {
-          pdf.addPage();
-          yPosition = 10; // Reset position for new page
-        }
-
-        // Add the chart image to the PDF
-        pdf.addImage(imgData, "PNG", 10, yPosition, imgWidth, imgHeight);
-        yPosition += imgHeight + 20; // Add space below the chart
+      let y = margin + 18;
+      pdf.text(`Line: ${lineName}`, margin, y);
+      y += 6;
+      pdf.text(`Date Range: ${startDate}  –  ${endDate}`, margin, y);
+      y += 6;
+      if (machine) {
+        pdf.text(`Machine: ${machine}`, margin, y);
+        y += 6;
+      }
+      if (selectedParam) {
+        pdf.text(`Parameter: ${selectedParam}`, margin, y);
+        y += 8;
       }
 
-      // Save the PDF with a meaningful filename
-      pdf.save("charts_with_labels.pdf");
+      const canvas = chartCanvasRef.current;
+      const imgData = canvas.toDataURL("image/png");
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      const availableHeight = pageHeight - y - margin;
+      const finalHeight = Math.min(imgHeight, availableHeight);
+      const finalWidth = (canvas.width * finalHeight) / canvas.height;
+
+      pdf.addImage(imgData, "PNG", margin, y, finalWidth, finalHeight);
+      pdf.save(`gmm_${selectedParam || "chart"}.pdf`);
     } catch (error) {
       console.error("Error generating PDF:", error);
+      alert("Failed to generate PDF. Check console for details.");
     } finally {
-      setIsLoading(false); // Set loading state to false
+      setIsLoading(false);
     }
   };
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
-
-  const convertToCSV = (jsonData) => {
-    if (jsonData.length < 2) {
-      alert("Not enough data to skip the first row!");
-      return "";
-    }
-
-    const headers = Object.keys(jsonData[1]).join(","); // Extract keys for headers
-    const rows = jsonData
-      .slice(1) // Skip the first row
-      .map((row) =>
-        Object.values(row)
-          .map((value) => `"${value}"`) // Wrap values in quotes to handle commas
-          .join(",")
-      )
-      .join("\n");
-
-    return `${headers}\n${rows}`;
-  };
-
-  // Download CSV
   const downloadCSV = () => {
     if (data.length === 0) {
       alert("No data available to download!");
       return;
     }
-
-    data.sort((a, b) => new Date(a.Date) - new Date(b.Date));
-
+    const sortedData = [...data].sort((a, b) => new Date(a.Date) - new Date(b.Date));
     const headers = ["Order No.", "Date", ...dataKeys];
-    const csvRows = [];
-
-    // Create header row
-    const headerRow = headers.join(",");
-    csvRows.push(headerRow);
-
-    // Create data rows
-    data.forEach((row) => {
+    const csvRows = [headers.join(",")];
+    sortedData.forEach((row) => {
       const rowData = headers.map((header) => {
-        if (header === "Order No.") {
-          return row["Order No."] || "";
-        } else if (header === "Date") {
-          return row["Date"] || "";
-        } else {
-          return row.hasOwnProperty(header) ? row[header] : "";
-        }
+        if (header === "Order No.") return row["Order No."] || "";
+        if (header === "Date") return row["Date"] || "";
+        return row.hasOwnProperty(header) ? row[header] : "";
       });
       csvRows.push(rowData.join(","));
     });
-
-    const csv = csvRows.join("\n");
-
-    // Create the Blob and download
-    const blob = new Blob([csv], { type: "text/csv" });
+    const blob = new Blob([csvRows.join("\n")], { type: "text/csv" });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "data.csv";
+    a.download = "gmm_data.csv";
     a.click();
     window.URL.revokeObjectURL(url);
   };
 
   const renderTable = () => {
-    if (!Array.isArray(filteredData) || filteredData.length === 0) {
-      return null;
-    }
-
-    const currentData = getCurrentPageData(); // Use paginated data
+    if (!Array.isArray(filteredData) || filteredData.length === 0) return null;
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const currentData = filteredData.slice(startIndex, endIndex);
     const headers = Object.keys(filteredData[0]);
-
     return (
-      <div style={{ marginBottom: "20px", overflowX: "auto" }}>
-        {/* Pagination Controls */}
-        <div style={{ marginBottom: "10px", textAlign: "center" }}>
-          <button
-            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-            disabled={currentPage === 1}
-            style={{ margin: "0 5px", padding: "5px 10px" }}
-          >
+      <div className="table-section">
+        <div className="pagination-controls">
+          <button onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))} disabled={currentPage === 1} className="pagination-btn">
             Previous
           </button>
-          <span>
-            Page {currentPage} of {totalPages} (Total: {filteredData.length}{" "}
-            records)
+          <span className="pagination-info">
+            Page {currentPage} of {totalPages} ({filteredData.length} records)
           </span>
-          <button
-            onClick={() =>
-              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-            }
-            disabled={currentPage === totalPages}
-            style={{ margin: "0 5px", padding: "5px 10px" }}
-          >
+          <button onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))} disabled={currentPage === totalPages} className="pagination-btn">
             Next
           </button>
         </div>
-
-        <table
-          style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            marginBottom: "20px",
-          }}
-        >
-          <thead>
-            <tr>
-              {headers.map((header) => (
-                <th
-                  key={header}
-                  style={{
-                    border: "1px solid #ddd",
-                    padding: "8px",
-                    backgroundColor: "#f2f2f2",
-                    textAlign: "left",
-                  }}
-                >
-                  {header}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {currentData.map((row, rowIndex) => (
-              <tr key={rowIndex}>
+        <div className="table-wrapper">
+          <table className="data-table">
+            <thead>
+              <tr>
                 {headers.map((header) => (
-                  <td
-                    key={header}
-                    style={{
-                      border: "1px solid #ddd",
-                      padding: "8px",
-                      textAlign: "left",
-                    }}
-                  >
-                    {row[header] || "N/A"}
-                  </td>
+                  <th key={header}>{header}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {currentData.map((row, idx) => (
+                <tr key={idx}>
+                  {headers.map((header) => (
+                    <td key={header}>{row[header] || "N/A"}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     );
   };
 
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="spinner"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return <div className="error-message">{error}</div>;
+  }
+
   return (
-    <div>
-      <header class="hero">
-        <h1 class="title">
-          <span class="icon" aria-hidden="true"></span>
-          GMM Inspection Dashboard
-        </h1>
+    <div className="periodic-inspection-page">
+      <header className="page-hero">
+        <span className="page-title">GMM Inspection Dashboard</span>
       </header>
 
-      <div className="">
-        <form onSubmit={handleSubmit} className="filters-container">
-          <div className="filter-item">
-            <label htmlFor="searchOrderNo">Search Order No.:</label>
+      <div className="filters-card">
+        <form onSubmit={handleSubmit} className="filters-form">
+          <div className="filter-group">
+            <label htmlFor="searchOrderNo">Order No.</label>
             <input
               id="searchOrderNo"
               type="text"
               value={searchOrderNo}
               onChange={(e) => setSearchOrderNo(e.target.value)}
-              placeholder="Enter Order No."
+              placeholder="Search by Order No."
               className="filter-input"
             />
-            <label htmlFor="lineName">Line Name:</label>
-            <select
-              id="lineName"
-              value={lineName}
-              onChange={(e) => setLineName(e.target.value)}
-              className="filter-select"
-            >
-              <option value="">Select Line Name</option>
-              <option value="Intermediate Rev. _D_">
-                Intermediate Rev. _D_(LHS)
-              </option>
-              <option value="Intermediate Rev. _F_">
-                Intermediate Rev. _F_(LHS)
-              </option>
-              <option value="Intermediate Rev. _H_">
-                Intermediate Rev. _H_(LHS)
-              </option>
-              <option value="Intermediate Rev. _I_">
-                Intermediate Rev. _I_(LHS)
-              </option>
-              <option value="Intermediate Rev. _B_">
-                Intermediate Rev. _B_(RHS)
-              </option>
-              <option value="Input Pinion Rev._D_">
-                Input Pinion Rev._D_(LHS)
-              </option>
-              <option value="Input Pinion Rev._E_">
-                Input Pinion Rev._E_(LHS)
-              </option>
-              <option value="Input Pinion Rev._F_">
-                Input Pinion Rev._F_(LHS)
-              </option>
-              <option value="Input Pinion Rev._G_">
-                Input Pinion Rev._G_(LHS)
-              </option>
-              <option value="Input Pinion Rev._B_">
-                Input Pinion Rev._B_(RHS)
-              </option>
-              <option value="Output Pinion Rev._D_">
-                Output Pinion Rev._D_(LHS)
-              </option>
-              <option value="Output Pinion Rev._C_">
-                Output Pinion Rev._C_(LHS)
-              </option>
-              <option value="Output Pinion Rev._A_">
-                Output Pinion Rev._A_(RHS)
-              </option>
-              <option value="W68 Output Pinion Rev._A">
-                W68 Output Pinion Rev._A
-              </option>
+          </div>
+          <div className="filter-group">
+            <label htmlFor="lineName">Line</label>
+            <select id="lineName" value={lineName} onChange={(e) => setLineName(e.target.value)} className="filter-select">
+              <option value="">Select Line</option>
+              <option value="Intermediate Rev. _D_">Intermediate Rev D (LHS)</option>
+              <option value="Intermediate Rev. _F_">Intermediate Rev F (LHS)</option>
+              <option value="Intermediate Rev. _H_">Intermediate Rev H (LHS)</option>
+              <option value="Intermediate Rev. _I_">Intermediate Rev I (LHS)</option>
+              <option value="Intermediate Rev. _B_">Intermediate Rev B (RHS)</option>
+              <option value="Input Pinion Rev._D_">Input Pinion Rev D (LHS)</option>
+              <option value="Input Pinion Rev._E_">Input Pinion Rev E (LHS)</option>
+              <option value="Input Pinion Rev._F_">Input Pinion Rev F (LHS)</option>
+              <option value="Input Pinion Rev._G_">Input Pinion Rev G (LHS)</option>
+              <option value="Input Pinion Rev._B_">Input Pinion Rev B (RHS)</option>
+              <option value="Output Pinion Rev._D_">Output Pinion Rev D (LHS)</option>
+              <option value="Output Pinion Rev._C_">Output Pinion Rev C (LHS)</option>
+              <option value="Output Pinion Rev._A_">Output Pinion Rev A (RHS)</option>
+              <option value="W68 Output Pinion 33T">W68 Output Pinion 33T</option>
+              <option value="W68 Gear Assembly 98T">W68 Gear Assembly 98T</option>
+              <option value="W68 Input Pinion 31T">W68 Input Pinion 31T</option>
+              <option value="W68 Input Pinion 21T">W68 Input Pinion 21T</option>
             </select>
           </div>
-
-          <div className="filter-item">
-            <label htmlFor="startDate">Start Date:</label>
-            <input
-              id="startDate"
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-              className="filter-input"
-            />
-          </div>
-          <div className="filter-item">
-            <label htmlFor="endDate">End Date:</label>
-            <input
-              id="endDate"
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              className="filter-input"
-            />
-          </div>
-          <div className="filter-item">
-            <label htmlFor="machine">Machine:</label>
+          <div className="filter-group">
+            <label htmlFor="machine">Machine</label>
             <select
               id="machine"
               value={machine}
               onChange={(e) => setMachine(e.target.value)}
               className="filter-select"
+              disabled={lineName.startsWith("W68")}
             >
               <option value="">Select Machine</option>
-              {machines.map((machine) => (
-                <option key={machine} value={machine}>
-                  {machine}
-                </option>
+              {machines.map((m) => (
+                <option key={m} value={m}>{m}</option>
               ))}
             </select>
           </div>
+          <div className="filter-group">
+            <label htmlFor="startDate">Start Date</label>
+            <input
+              id="startDate"
+              type="date"
+              ref={startDateRef}
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="filter-input"
+            />
+          </div>
+          <div className="filter-group">
+            <label htmlFor="endDate">End Date</label>
+            <input
+              id="endDate"
+              type="date"
+              ref={endDateRef}
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="filter-input"
+            />
+          </div>
 
-          <button
-            type="submit"
-            style={{
-              marginLeft: "12px",
-              padding: "8px 16px",
-              background: "#1a00f8",
-              color: "white",
-              border: "none",
-              borderRadius: "5px",
-              cursor: "pointer",
-            }}
-          >
-            Search
-          </button>
+          <button type="submit" className="search-btn">Search</button>
         </form>
       </div>
-      <div>
-        <button
-          onClick={downloadCSV}
-          style={{
-            marginTop: "20px",
-            padding: "10px 20px",
-            background: "blue",
-            marginRight: "12px",
-            color: "white",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
-        >
-          Download CSV
+
+      <div className="action-bar">
+        <button onClick={downloadCSV} className="action-btn csv-btn">Download CSV</button>
+        <button onClick={downloadPDF} className="action-btn pdf-btn" disabled={isLoading}>
+          {isLoading ? "Generating PDF..." : "Download Charts as PDF"}
         </button>
-        <button
-          onClick={downloadPDF}
-          style={{
-            marginTop: "20px",
-            padding: "10px 20px",
-            background: "blue",
-            color: "white",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
-        >
-          {isLoading ? "Processing..." : "Download Charts as PDF"}
-        </button>
-        {isLoading && (
-          <div style={{ marginTop: "20px", color: "blue", fontSize: "16px" }}>
-            Generating PDF, please wait...
-          </div>
-        )}
       </div>
-      <div ref={containerRef}>
-        {renderTable()}
+
+      <div ref={containerRef} className="content-container">
         {Array.isArray(filteredData) && filteredData.length > 0 ? (
-          <div>
-            {/* Show Charts Button */}
-            <button
-              onClick={() => setShowAllCharts(!showAllCharts)}
-              style={{
-                margin: "20px 0",
-                padding: "10px 20px",
-                background: showAllCharts ? "red" : "green",
-                color: "white",
-                border: "none",
-                borderRadius: "5px",
-                cursor: "pointer",
-              }}
-            >
-              {showAllCharts
-                ? "Hide Charts"
-                : `Show All Charts (${chartDataConfigs.length})`}
-            </button>
-
-            {/* Render Charts Only When Button Clicked */}
-            {showAllCharts && (
-              <div>
-                {chartDataConfigs.slice(0, 10).map((config) => (
-                  <ChartWrapper key={config.id} config={config} />
-                ))}
-
-                {chartDataConfigs.length > 10 && (
-                  <button
-                    onClick={() => {
-                      // Load more charts
-                      const nextBatch = chartDataConfigs.slice(10, 20);
-                      // Add logic to load more
-                    }}
-                    style={{
-                      margin: "10px",
-                      padding: "8px 16px",
-                      background: "blue",
-                      color: "white",
-                      border: "none",
-                      borderRadius: "5px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Load More Charts
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
+          <>
+            {renderParamTabs()}
+            {renderParamChart()}
+            {renderTable()}
+          </>
         ) : (
-          <div style={{ textAlign: "center", margin: "20px", color: "red" }}>
-            No data available to display.
-          </div>
+          <div className="no-data-message">No data available. Please adjust filters and search.</div>
         )}
       </div>
+
+      {/* Modal for point details */}
+      {modalData && (
+        <div className="modal-overlay" onClick={() => setModalData(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setModalData(null)}>&times;</button>
+
+            <span className="modal-point-badge">POINT {modalData.pointNumber}</span>
+            <h2 className="modal-param-title">{selectedParam}</h2>
+
+            <div className="modal-tol-row">
+              <div className="modal-tol-box">
+                <div className="modal-tol-label">UTL</div>
+                <div className="modal-tol-value">{modalData.utl}</div>
+              </div>
+              <div className="modal-tol-box">
+                <div className="modal-tol-label">LTL</div>
+                <div className="modal-tol-value">{modalData.ltl}</div>
+              </div>
+            </div>
+
+            <div className="modal-table-wrapper">
+              <table className="modal-data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Part Serial No.</th>
+                    <th>Timestamp</th>
+                    <th>Actual Value</th>
+                    <th>Deviation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>{modalData.orderNo}</td>
+                    <td>{modalData.date}</td>
+                    <td>{modalData.value}</td>
+                    <td className={
+                      modalData.deviation === "N/A"
+                        ? ""
+                        : parseFloat(modalData.deviation) >= 0
+                          ? "deviation-positive"
+                          : "deviation-negative"
+                    }>
+                      {modalData.deviation === "N/A"
+                        ? "N/A"
+                        : parseFloat(modalData.deviation) >= 0
+                          ? `+${modalData.deviation}`
+                          : modalData.deviation}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="modal-footer">
+              <span className="modal-footer-info">1 Record</span>
+              <button className="modal-footer-close" onClick={() => setModalData(null)}>Close</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

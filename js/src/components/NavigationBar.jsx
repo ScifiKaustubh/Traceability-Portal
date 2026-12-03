@@ -1,75 +1,86 @@
-import React from "react";
-import "./Navigation.css";
-import Bompage from "./Bompage";
-import Cmm from "../containers/Cmm";
-// import Goodshipped from "../containers/Goodshipped";
+import React, { useState, useEffect } from 'react';
+import './Navigation.css';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faRulerCombined,
+  faCrosshairs,
+  faHome,
+  faQrcode,
+  faChartLine,
+  faAnglesLeft,
+  faBars,
+  faClipboardList,
+  faIndustry,
+} from '@fortawesome/free-solid-svg-icons';
 
-function NavigationBar() {
+const NAV_ITEMS = [
+  { path: '/portal',            label: 'Home',      icon: faHome,          href: 'https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/portal' },
+  { path: '/qrcodesearch',      label: 'QR Search', icon: faQrcode,        href: 'https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/qrcodesearch' },
+  { path: '/perodicinspection', label: 'GMM',       icon: faRulerCombined, href: 'https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/perodicinspection' },
+  { path: '/CMM',               label: 'CMM',       icon: faCrosshairs,    href: 'https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/CMM' },
+  { path: '/spc',               label: 'SPC',       icon: faChartLine,     href: 'https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/spc' },
+  { path: '/bom',               label: 'BOM',       icon: faClipboardList, href: 'https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/bom' },
+];
 
-  const Home = () => {
-    const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/portal";
-    window.location.href = path;
-  };
+const NavigationBar = () => {
+  const [collapsed, setCollapsed] = useState(false);
+  const [activePath, setActivePath] = useState('');
 
-  const Qrcodesearch = () => {
-    const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/qrcodesearch";
-    window.location.href = path;
-  }
-
-  const Inspections = () => {
-    const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/perodicinspection";
-    window.location.href = path;
-  }
-
-  const Spc = () => {
-    const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/spc";
-    window.location.href = path;
-  };
-
-  const Bom = () => {
-    const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/bom";
-    window.location.href = path;
-  }
-
-  const Cmm = () => {
-    const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/cmm";
-    window.location.href = path;
-  }
-  const Gmm = () => {
-    const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/gmm";
-    window.location.href = path;
-  }
-
-    const Goodshipped = () => {
-      const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/goodshipped";
-      window.location.href = path;
-    }
-
-    const Inventorylevel = () => {
-      const path = "https://ktflkhedcesrv.kalyanicorp.com/kalyani.iot/calibration"
-      window.location.href = path;
-    }
-
-  const Archive = () => {
-    const path = "https://teslamotorsinc-my.sharepoint.com/personal/shwilliams_tesla_com/_layouts/15/guestaccess.aspx?e=5%3aWImb5S&at=9&share=EnUpS6oTkw5AnMnFfO8mpwQBgWJ2SqOmU5mtOGw9KzH3xQ"
-    window.open(path, "_blank");
-  }
+  useEffect(() => {
+    setActivePath(window.location.pathname);
+  }, []);
 
   return (
-    <div className="sidebar">
-      {/* <div className="sidebar-logo">Customer Portal KTFL</div> */}
-      <ul className="sidebar-links">
-        <li onClick={Home}>Home</li>
-        <li onClick={Qrcodesearch}>QR Code Search</li>
-        <li onClick={Inspections}>GMM</li>
-        <li onClick={Spc}>SPC</li>
-        <li onClick={Bom}>BOM</li>
-        <li onClick={Cmm}>CMM</li>
-        {/*         <li onClick={Goodshipped}>Good Shipped</li> */}
-        {/*         <li onClick={Inventorylevel}>Inventory Level</li> */}
-        <li onClick={Archive}>Archive</li>
+    <nav className={`nav${collapsed ? ' nav--collapsed' : ''}`}>
+
+      <div className="nav__header">
+        <div className="nav__brand">
+          <span className="nav__brand-mark">
+            <FontAwesomeIcon icon={faIndustry} className="nav__brand-icon" />
+          </span>
+          {!collapsed && (
+            <div className="nav__brand-copy">
+              <span className="nav__brand-text">Navigation</span>
+              <span className="nav__brand-sub">Modules</span>
+            </div>
+          )}
+        </div>
+        <button
+          className="nav__toggle"
+          onClick={() => setCollapsed(c => !c)}
+          aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}
+        >
+          <FontAwesomeIcon icon={collapsed ? faBars : faAnglesLeft} />
+        </button>
+      </div>
+
+      <ul className="nav__menu" role="menubar">
+        {NAV_ITEMS.map(({ path, label, icon, href }) => {
+          const active = activePath.includes(path);
+          return (
+            <li
+              key={path}
+              role="menuitem"
+              className={`nav__item${active ? ' nav__item--active' : ''}`}
+              onClick={() => { window.location.href = href; }}
+              data-tooltip={label}
+              aria-current={active ? 'page' : undefined}
+            >
+              <span className="nav__item-indicator" />
+              <FontAwesomeIcon icon={icon} className="nav__icon" aria-hidden="true" />
+              {!collapsed && <span className="nav__label">{label}</span>}
+            </li>
+          );
+        })}
       </ul>
-    </div>
+
+      <div className="nav__footer">
+        <span className="nav__footer-pulse" aria-hidden="true" />
+        {!collapsed && <span className="nav__footer-text">Traceability&nbsp;·&nbsp;v2</span>}
+      </div>
+
+    </nav>
   );
-}
+};
+
 export default NavigationBar;

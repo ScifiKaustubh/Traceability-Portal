@@ -20,7 +20,7 @@ import Configuration from './containers/Configuration';
 import Sitemap from './containers/Sitemap';
 import About from './containers/About';
 import Bom from './containers/Bom';
-import Cmm from './containers/Cmm';
+import CMM from './containers/CMM';
 //import Goodshipped from './containers/Goodshipped';
 //import InventoryLevel from './containers/InventoryLevel';
 //import GmmConfigPage from './containers/gmmConfigPage';
@@ -30,7 +30,7 @@ import Aboutpage from './components/Aboutpage';
 //console.log("GmmAdmin imported:", GmmConfigPage);
 
 Registry.registerComponent(prefixNS('Aboutpage'), Aboutpage)
-Registry.registerComponent(prefixNS('Cmm'),Cmm);
+Registry.registerComponent(prefixNS('CMM'),CMM);
 Registry.registerComponent(prefixNS('Bom'),Bom);
 Registry.registerComponent(prefixNS('About'), About);
 Registry.registerComponent(prefixNS('Sitemap'), Sitemap);
@@ -70,9 +70,9 @@ export default {
     Sitemap,
     About,
     Bom,
-    Cmm,
-//    Goodshipped,
-//    InventoryLevel,
+    CMM,
+//  Goodshipped,
+//  InventoryLevel,
     Aboutpage
-//    GmmConfigPage,
+//  GmmConfigPage,
 };

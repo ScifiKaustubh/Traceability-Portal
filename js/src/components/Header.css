@@ -1,88 +1,194 @@
-.header {
+
+.tp-header {
+  --h-ink:      #0f172a;
+  --h-sub:      #64748b;
+  --h-accent:   #3b82f6;
+  --h-accent-2: #6366f1;
+  --h-line:     #e6ebf2;
+
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  background: linear-gradient(180deg, #2c3e50, #34495e); /* Dark Blue to Light Blue Gradient */
-  /* color: #ffffff;  */
-  padding: 20px 20px;
-  position: fixed;
-  top: 0;
-  left: 0px;
-  width: calc(100% - 0px); 
-  z-index: 1000;
+  gap: 2vh;
+  height: 8.4vh;
+  padding: 0 3vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  border-bottom: 0.12vh solid var(--h-line);
+  box-shadow: 0 0.4vh 1.6vh rgba(15, 23, 42, 0.04);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.sidebar-logoo {
-  font-size: 2.15rem; /* Larger size for more prominence */
-  font-weight: bold; /* Bold for emphasis */
-  color: white; /* Tesla-inspired Orange-Red for the logo */
-  text-transform: uppercase; /* Make the logo more striking */
-  letter-spacing: 3px; /* Increased spacing for a more spacious, premium look */
-  font-family: 'Montserrat', sans-serif; /* Sleek and modern font */
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); /* Subtle shadow to create depth */
-  padding: 10px 0; /* Adds some padding for a better balance */
-  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1); /* Soft shadow to add depth */
-  transition: transform 0.3s ease; /* Smooth transform effect for interactivity */
-  align-items: center;
-  display: flex; /* Flexbox for alignment */
-  flex-direction: row;
-  gap: 20px;
-}
-
-.header-logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #ff4500;
-}
-
-.header-search {
+/* ── Brand ───────────────────────────────────────────────── */
+.tp-brand {
   display: flex;
   align-items: center;
+  gap: 1.6vh;
+  min-width: 0;
 }
 
-.search-input {
-  padding: 5px 10px;
-  border: none;
-  border-radius: 5px 0 0 5px;
-  outline: none;
-  font-size: 1rem;
-}
-
-.search-button {
-  padding: 5px 10px;
-  background-color: #ff4500; /* Matching Tesla Red for contrast */
-  border: none;
-  border-radius: 0 5px 5px 0;
-  color: white;
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-.search-button:hover {
-  background-color: #e60000; /* Slightly darker red for hover */
-}
-
-.header-options {
+.tp-brand__mark {
+  width: 5vh;
+  height: 5vh;
+  border-radius: 1.3vh;
+  background: radial-gradient(120% 120% at 20% 10%, #1e293b 0%, #0b1120 100%);
   display: flex;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow:
+    0 0.4vh 1.2vh rgba(59, 130, 246, 0.18),
+    inset 0 0 0 0.12vh rgba(255, 255, 255, 0.06);
 }
 
-.header-button {
-  background-color: transparent;
-  border: 1px solid #ffffff;
-  color: #ffffff;
-  padding: 5px 10px;
-  border-radius: 5px;
-  cursor: pointer;
+.tp-brand__svg {
+  width: 3.2vh;
+  height: 3.2vh;
+  display: block;
 }
 
-.header-button:hover {
-  background-color: #ff4500; /* Matching Red on hover */
-}
-
-.img{
-  width: 4vh;
+.tp-brand__logo {
+  width: 3.4vh;
   height: auto;
-  border-radius: 4%;
-  filter: brightness(0) invert(1);
+}
+
+.tp-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tp-brand__title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 2.5vh;
+  font-weight: 700;
+  color: var(--h-ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.tp-brand__title-accent {
+  color: var(--h-accent);
+}
+
+.tp-brand__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.9vh;
+  font-size: 1.35vh;
+  font-weight: 500;
+  color: var(--h-sub);
+  letter-spacing: 0.01em;
+  margin-top: 0.35vh;
+  white-space: nowrap;
+}
+
+.tp-brand__dot {
+  width: 0.5vh;
+  height: 0.5vh;
+  border-radius: 50%;
+  background: var(--h-accent);
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+/* ── Right cluster ───────────────────────────────────────── */
+.tp-header__right {
+  display: flex;
+  align-items: center;
+  gap: 2vh;
+  flex-shrink: 0;
+}
+
+.tp-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+
+.tp-clock__time {
+  font-family: 'Segoe UI', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.9vh;
+  font-weight: 600;
+  color: var(--h-ink);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-clock__date {
+  font-size: 1.15vh;
+  font-weight: 500;
+  color: var(--h-sub);
+  letter-spacing: 0.03em;
+  margin-top: 0.25vh;
+}
+
+.tp-header__divider {
+  width: 0.12vh;
+  height: 3.6vh;
+  background: var(--h-line);
+  flex-shrink: 0;
+}
+
+/* ── Logout ──────────────────────────────────────────────── */
+.tp-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9vh;
+  background: #ffffff;
+  border: 0.14vh solid #d7dee9;
+  color: #334155;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.5vh;
+  font-weight: 600;
+  padding: 0.9vh 2vh;
+  border-radius: 1vh;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease,
+    background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.tp-logout__icon {
+  width: 1.9vh;
+  height: 1.9vh;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.tp-logout:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 0.6vh 1.6vh rgba(239, 68, 68, 0.28);
+  transform: translateY(-0.15vh);
+}
+
+.tp-logout:hover .tp-logout__icon {
+  transform: translateX(0.25vh);
+}
+
+.tp-logout:active {
+  transform: translateY(0);
+}
+
+/* ── Narrow screens: shed the clock, keep brand + logout ──── */
+@media (max-width: 90vh) {
+  .tp-clock,
+  .tp-header__divider {
+    display: none;
+  }
+  .tp-brand__subtitle {
+    font-size: 1.15vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-logout,
+  .tp-logout__icon {
+    transition: none;
+  }
 }

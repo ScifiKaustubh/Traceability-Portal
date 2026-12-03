@@ -1,8 +1,7 @@
 
-/* Overall Container */
 .container {
     padding: 3rem;
-    max-width: 1200px;
+    max-width: 100%;
     background: #f9fafb;
     border-radius: 1rem;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
